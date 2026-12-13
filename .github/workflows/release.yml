@@ -25,6 +25,17 @@ jobs:
         with:
           script: |
             const tag = context.ref.replace('refs/tags/', '');
+            // patches/MAME_BASE names the MAME source this build's plugins came from.
+            const fs = require('fs');
+            const base = Object.fromEntries(fs.readFileSync('patches/MAME_BASE', 'utf8')
+              .split('\n').map(l => l.match(/^(MAME_\w+)=(\S+)$/)).filter(Boolean)
+              .map(m => [m[1], m[2]]));
+            if (!base.MAME_TAG || !base.MAME_COMMIT) throw new Error('patches/MAME_BASE is missing MAME_TAG or MAME_COMMIT');
+            const body = [
+              `Built against upstream MAME ${base.MAME_TAG} (commit ${base.MAME_COMMIT}) with the patch series in \`patches/\`. The MAME plugins in this release come from that source.`,
+              '',
+              'This release does not include a MAME binary. To build one from the same source, see "Building MAME from source" in `docs/INSTALL.md`.',
+            ].join('\n');
             const { data } = await github.rest.repos.createRelease({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -33,6 +44,7 @@ jobs:
               draft: true,
               prerelease: false,
               generate_release_notes: true,
+              body,
             });
             return data.id;
           result-encoding: string
@@ -52,20 +64,9 @@ jobs:
           git config --global user.name "Arcade Fault Simulator CI"
           git config --global user.email "ci@arcade-sim.invalid"
 
-      - name: Ensure vendored MAME tree exists
+      - name: Fetch the pinned MAME and apply patches/
         shell: bash
-        run: |
-          if [[ ! -d vendor/mame/plugins/cabinet_bus ]]; then
-            git clone --depth=1 https://github.com/mamedev/mame.git vendor/mame
-            for patch in "$GITHUB_WORKSPACE"/patches/*.patch; do
-              if git -C vendor/mame apply --reverse --check "$patch" >/dev/null 2>&1; then
-                echo "Skipping already-applied patch: $(basename "$patch")"
-                continue
-              fi
-
-              git -C vendor/mame -c user.name="Arcade Fault Simulator CI" -c user.email="ci@arcade-sim.invalid" am -3 "$patch"
-            done
-          fi
+        run: bash tools/fetch-mame.sh
 
       - name: Apply host-aware stable updater endpoint
         shell: bash
@@ -151,20 +152,9 @@ jobs:
           git config --global user.name "Arcade Fault Simulator CI"
           git config --global user.email "ci@arcade-sim.invalid"
 
-      - name: Ensure vendored MAME tree exists
+      - name: Fetch the pinned MAME and apply patches/
         shell: bash
-        run: |
-          if [[ ! -d vendor/mame/plugins/cabinet_bus ]]; then
-            git clone --depth=1 https://github.com/mamedev/mame.git vendor/mame
-            for patch in "$GITHUB_WORKSPACE"/patches/*.patch; do
-              if git -C vendor/mame apply --reverse --check "$patch" >/dev/null 2>&1; then
-                echo "Skipping already-applied patch: $(basename "$patch")"
-                continue
-              fi
-
-              git -C vendor/mame -c user.name="Arcade Fault Simulator CI" -c user.email="ci@arcade-sim.invalid" am -3 "$patch"
-            done
-          fi
+        run: bash tools/fetch-mame.sh
 
       - name: Apply host-aware stable updater endpoint
         shell: pwsh

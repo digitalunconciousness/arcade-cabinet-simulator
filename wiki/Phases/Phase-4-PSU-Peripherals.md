@@ -54,7 +54,7 @@ The simulator captures this interaction:
   visually obvious.
 ## Demo recipe
 ```bash
-cd /home/jackie/arcade-sim
+cd ~/arcade-sim
 ./tools/cabinet_bus/start.sh
 # Open http://127.0.0.1:5050 in a browser.
 ```

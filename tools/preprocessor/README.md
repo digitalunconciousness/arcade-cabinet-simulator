@@ -39,7 +39,7 @@ What's NOT yet implemented (deferred to later sub-phases):
 ## Usage
 
 ```
-source /home/jackie/arcade-sim/.venv/bin/activate
+source ~/arcade-sim/.venv/bin/activate
 
 python tools/preprocessor/instrument.py \\
     --input  vendor/mame/src/lib/netlist/devices/nld_log.cpp \\
@@ -50,7 +50,7 @@ python tools/preprocessor/instrument.py \\
 ## Tests
 
 ```
-cd /home/jackie/arcade-sim
+cd ~/arcade-sim
 source .venv/bin/activate
 python tools/preprocessor/test_instrument.py
 ```

@@ -47,7 +47,7 @@ cd vendor/mame
 make -j3 SOURCES=src/mame/atari/centiped.cpp TOOLS=1
 ./nltool --cmd=list-devices | grep FAULT_BUFFER
 # FAULT_BUFFER         FAULT_BUFFER(<id>,+A,@VCC,@GND)
-cd /home/jackie/arcade-sim
+cd ~/arcade-sim
 for m in 0 1 2 3; do
   ./vendor/mame/nltool --cmd=run --time_to_run=0.005 -l FB1.Y \
        -D FAULT_MODE=$m tests/netlist/fault_buffer_test.cpp

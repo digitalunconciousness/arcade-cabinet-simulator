@@ -28,9 +28,8 @@ plumbing in the MAME netlist solver works end-to-end on a trivial netlist.
 ```bash
 # 1. Clone the workspace.
 git clone <this repo> arcade-sim && cd arcade-sim
-# 2. Pull MAME and apply our patch series.
-git clone --depth=1 https://github.com/mamedev/mame.git vendor/mame
-( cd vendor/mame && git am ../../patches/*.patch )
+# 2. Pull MAME at the commit pinned in patches/MAME_BASE and apply our patch series.
+bash tools/fetch-mame.sh
 git clone --depth=1 https://github.com/mamedev/discrete.git vendor/discrete
 # 3. Python venv.
 python -m venv .venv

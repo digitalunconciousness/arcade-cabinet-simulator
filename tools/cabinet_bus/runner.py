@@ -30,7 +30,7 @@ from typing import Iterable
 class RunSpec:
     """A single nltool run request."""
     template_path: Path        # the instrumented netlist .cpp
-    nltool_path: Path          # /home/jackie/arcade-sim/vendor/mame/nltool
+    nltool_path: Path          # e.g. <checkout>/vendor/mame/nltool
     log_nets: list[str]        # nets to log (e.g., ["HSYNC_n", "VSYNC_n"])
     faults: dict[str, int]     # {"FB_V_LO_QC": 2, ...}; missing = NORMAL
     duration_s: float = 0.001  # simulated seconds

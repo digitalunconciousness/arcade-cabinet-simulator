@@ -35,10 +35,13 @@ graphify-out/
 # Tauri / Rust build artifacts
 src-tauri/target/
 
-# PyInstaller build artifacts — the real sidecar binary and work dir.
-# The dev stub (dist/arcade-sim-server-*) IS tracked in git.
+# PyInstaller build artifacts: the sidecar binaries and the work dir.
+# build/pyinstaller/build.sh writes dist/ on every build; nothing in it is tracked.
 build/pyinstaller/work/
-dist/arcade-sim-server
+dist/
+
+# Saved CI run output (gh run view --json)
+/run_*.json
 # Placeholder icons are tracked; real ones generated before release.
 # src-tauri/icons/ is intentionally NOT in .gitignore.
 

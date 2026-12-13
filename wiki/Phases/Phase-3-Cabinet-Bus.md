@@ -47,7 +47,7 @@ Deferred to a Phase 3.5 follow-up:
 ## Demo recipe
 ```bash
 # 1. Make sure the venv exists and Flask is installed.
-cd /home/jackie/arcade-sim
+cd ~/arcade-sim
 source .venv/bin/activate
 pip install flask         # if not already done
 # 2. Make sure the instrumented netlist + manifest are in place.

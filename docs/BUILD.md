@@ -60,6 +60,9 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
 # Install Python dependencies
 pip install -r requirements.txt
+
+# MAME at the commit pinned in patches/MAME_BASE, with patches/ applied
+bash tools/fetch-mame.sh
 ```
 
 ---
@@ -201,7 +204,7 @@ build/
     build.sh             ← build script (Linux/macOS); use build.bat on Windows
     work/                ← PyInstaller temp dir (gitignored)
 dist/
-  arcade-sim-server      ← produced sidecar binary (gitignored except dev stub)
+  arcade-sim-server      ← produced sidecar binary (gitignored)
 src-tauri/
   Cargo.toml             ← Rust dependencies (tauri 2, tauri-plugin-shell, ...)
   tauri.conf.json        ← app config: window, bundle, sidecar, permissions
@@ -277,7 +280,7 @@ These are not required for unsigned builds. For Windows code signing, add `WINDO
 Flask is not running. Start `python -m tools.cabinet_bus --port 5050` in another terminal first.
 
 **`dist/arcade-sim-server-x86_64-unknown-linux-gnu` not found**
-Tauri appends the target triple to the sidecar filename at build time. The dev stub at that path is a shell script — PyInstaller `build.sh` will overwrite it with the real ELF. If the stub is missing, re-run `build/pyinstaller/build.sh` once from the repo root.
+Tauri needs the sidecar at that path, with the target triple appended, before it compiles. `dist/` isn't tracked, so after a fresh clone run `bash build/pyinstaller/build.sh` once from the repo root: it writes both names. `cargo tauri build` runs that script itself (`beforeBuildCommand`); `cargo tauri dev` doesn't.
 
 **`libwebkit2gtk-4.1-dev` not found on Ubuntu 20.04**
 Ubuntu 20.04 ships WebKitGTK 4.0. Either upgrade to 22.04, or change the dependency to `libwebkit2gtk-4.0-dev` and add `"features": ["webkit2gtk-4-0"]` to the `tauri` crate in `Cargo.toml`.

@@ -31,7 +31,7 @@ brew install xquartz ffmpeg
 
 ### Option 1: Development Mode
 ```bash
-cd /home/jackie/arcade-sim/src-tauri
+cd ~/arcade-sim/src-tauri
 cargo tauri dev
 ```
 
@@ -44,7 +44,7 @@ This will:
 
 ### Option 2: Release Build (AppImage)
 ```bash
-cd /home/jackie/arcade-sim/src-tauri
+cd ~/arcade-sim/src-tauri
 NO_STRIP=1 APPIMAGE_EXTRACT_AND_RUN=1 cargo tauri build
 ```
 

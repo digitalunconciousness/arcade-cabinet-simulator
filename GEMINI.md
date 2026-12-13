@@ -28,9 +28,8 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# Setup MAME (if not already done)
-git clone --depth=1 https://github.com/mamedev/mame.git vendor/mame
-( cd vendor/mame && git am ../../patches/*.patch )
+# Setup MAME (if not already done): the commit pinned in patches/MAME_BASE, plus patches/
+bash tools/fetch-mame.sh
 ```
 
 ### 2. Building MAME
