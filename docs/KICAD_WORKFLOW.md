@@ -19,7 +19,7 @@ to any future board.
 Activate the project venv before running any Python commands:
 
 ```bash
-cd /home/jackie/arcade-sim
+cd ~/arcade-sim
 source .venv/bin/activate
 ```
 

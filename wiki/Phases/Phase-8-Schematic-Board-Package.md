@@ -30,7 +30,7 @@
 
 ## Verification target
 ```bash
-cd /home/jackie/arcade-sim
+cd ~/arcade-sim
 source .venv/bin/activate
 python tools/schematic/test_kicad_netlist.py
 python tools/schematic/test_model.py

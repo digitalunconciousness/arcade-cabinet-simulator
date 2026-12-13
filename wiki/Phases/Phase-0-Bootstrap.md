@@ -3,7 +3,7 @@
 **Goal:** Build MAME from source, run Centipede, get comfortable with the
 netlist runtime.
 ## What landed
-- Project workspace at `/home/jackie/arcade-sim/`.
+- Project workspace at `~/arcade-sim/`.
 - Upstream MAME (master at `0.287`) shallow-cloned to `vendor/mame/`.
 - MAME-KiCad bridge (`mamedev/discrete`) cloned to `vendor/discrete/`.
 - Python venv at `.venv/` with `pyparsing`, `lark`, `jsonschema`.

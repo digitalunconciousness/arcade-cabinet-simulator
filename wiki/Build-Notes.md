@@ -27,7 +27,7 @@ is slower and noisier.
 ## Python venv
 
 ```bash
-cd /home/jackie/arcade-sim
+cd ~/arcade-sim
 python -m venv .venv
 source .venv/bin/activate
 pip install pyparsing lark jsonschema flask
@@ -96,7 +96,7 @@ fresh artifacts without updating the installed desktop app.
 
 For a quick iteration build without AppImage packaging:
 ```bash
-cd /home/jackie/arcade-sim/src-tauri
+cd ~/arcade-sim/src-tauri
 cargo build --release
 cd ..
 bash tools/deploy-desktop.sh --launch
@@ -111,7 +111,7 @@ This deploys three things:
 Notes:
 
 - The desktop app is now the canonical runtime for interactive gameplay.
-- The deploy script writes `Path=/home/jackie/arcade-sim` into the desktop
+- The deploy script writes `Path=<your checkout>` into the desktop
   entry so App Center launches resolve bundled paths correctly.
 - Boot diagnostics go to `/tmp/arcade-sim-boot.log`.
 - The desktop shell starts `Xvfb :99` automatically and runs MAME headless.
@@ -211,7 +211,7 @@ tail -n 60 /tmp/arcade-sim-mame.log
 ### Morning checklist
 
 ```bash
-cd /home/jackie/arcade-sim
+cd ~/arcade-sim
 source .venv/bin/activate
 bash build-release.sh
 
