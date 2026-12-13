@@ -60,6 +60,9 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
 # Install Python dependencies
 pip install -r requirements.txt
+
+# MAME at the commit pinned in patches/MAME_BASE, with patches/ applied
+bash tools/fetch-mame.sh
 ```
 
 ---

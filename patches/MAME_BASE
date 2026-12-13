@@ -1,0 +1,9 @@
+# The upstream MAME commit that patches/*.patch apply to.
+# tools/fetch-mame.sh, the CI workflows and the release notes all read this file,
+# so a release always records which MAME source its plugins came from.
+#
+# mame0289 is the newest MAME tag as of 2026-12-13. The series applies cleanly to it,
+# nltool builds with it, and the FAULT_BUFFER and BAD_RAM_CELL harnesses in
+# tests/netlist/ behave as documented. It does not apply to mame0287.
+MAME_TAG=mame0289
+MAME_COMMIT=f34f02505e32c1993c6a782b6814232cbfc74e36

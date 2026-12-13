@@ -115,11 +115,17 @@ If you do not have a MAME binary, the quickest path on Linux:
 ```bash
 sudo apt install git build-essential python3 libsdl2-dev libsdl2-ttf-dev \
     libfontconfig-dev libpulse-dev qtbase5-dev
-git clone https://github.com/mamedev/mame.git
-cd mame
+git clone https://github.com/digitalunconciousness/arcade-cabinet-simulator.git arcade-sim
+cd arcade-sim
+bash tools/fetch-mame.sh          # MAME at the commit in patches/MAME_BASE, plus patches/
+cd vendor/mame
 make -j$(nproc) SUBTARGET=arcade SOURCES=src/mame/atari/centiped.cpp
 # Binary produced at: ./mame
 ```
+
+Each release's notes name the MAME commit it was built against. To match an installed release
+exactly, `git checkout` its tag before running `fetch-mame.sh`. Releases made before
+`patches/MAME_BASE` existed (v0.1.5 and earlier) don't record one.
 
 On Windows, see the MAME wiki: https://docs.mamedev.org/initialsetup/compilingmame.html
 
