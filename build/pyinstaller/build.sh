@@ -60,7 +60,7 @@ fi
 
 # Tauri sidecar lookup requires the binary to also exist with the target-triple
 # suffix (e.g. arcade-sim-server-x86_64-unknown-linux-gnu).  Copy it now so
-# `cargo tauri build` bundles the real ELF rather than the dev stub.
+# `cargo tauri build` and `cargo tauri dev` find it.
 case "$(uname -s)" in
     Linux)
         TARGET_TRIPLE="${BINARY}-x86_64-unknown-linux-gnu"
